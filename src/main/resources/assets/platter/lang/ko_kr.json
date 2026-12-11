@@ -10,8 +10,11 @@
   "block.platter.mangrove_platter_block": "맹그로브나무 접시",
   "block.platter.cherry_platter_block": "벚나무 접시",
   "block.platter.bamboo_platter_block": "대나무 접시",
+  "block.platter.pale_oak_platter_block": "창백한 참나무 접시",
+  "block.platter.poplar_platter_block": "포플러 접시",
   "block.platter.iron_platter_block": "철 접시",
   "block.platter.gold_platter_block": "금 접시",
   "block.platter.stone_platter_block": "돌 접시",
-  "block.platter.pale_oak_platter_block": "창백한 참나무 접시"
+  "platter.platter_tooltip": "주변 플레이어와 생물에게 먹이를 제공합니다 (Machine translated, pull requests welcome)",
+  "platter.non_wood_tooltip": "플레이어에게만 먹이를 줍니다"
 }

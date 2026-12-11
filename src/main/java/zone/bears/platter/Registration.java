@@ -64,7 +64,8 @@ public class Registration {
             "mangrove_platter_block",
             "bamboo_platter_block",
             "cherry_platter_block",
-            "pale_oak_platter_block",};
+            "pale_oak_platter_block",
+            "poplar_platter_block"};
     protected static final DeferredHolder<Block, Block>[] platter_blocks = new DeferredHolder[woodenIds.length];
     private static final String[] personalIds = {"stone_platter_block", "iron_platter_block", "gold_platter_block",};
     protected static final DeferredHolder<Block, Block>[] personal_platter_blocks = new DeferredHolder[personalIds.length];

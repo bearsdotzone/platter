@@ -73,13 +73,13 @@ public class PlatterRenderer<T extends PlatterTile> implements BlockEntityRender
                 poseStack.pushPose();
                 poseStack.translate(0.5, i * 0.063f + 1.5 / 16.0, 0.5);
                 poseStack.scale(14 / 16f, 1f, 14 / 16f);
-                poseStack.mulPose(Axis.XP.rotationDegrees(90));
+                poseStack.rotate(Axis.XP.rotationDegrees(90));
 
                 if (Config.PLATTER_ECCENTRICITY_ENABLED.get()) {
                     boolean rotateClockwise = r.nextFloat() < 0.5f;
                     int rotationDegrees = r.nextInt(Config.PLATTER_ECCENTRICITY_VALUE.getAsInt()) * (rotateClockwise ? 1 : -1);
 
-                    poseStack.mulPose(Axis.ZP.rotationDegrees(rotationDegrees));
+                    poseStack.rotate(Axis.ZP.rotationDegrees(rotationDegrees));
                 }
 
                 itemStackRenderState.submit(poseStack,

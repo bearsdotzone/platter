@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "": {
+      "model": "platter:block/poplar_platter_block"
+    }
+  }
+}

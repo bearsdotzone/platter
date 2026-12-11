@@ -12,7 +12,8 @@ wood_variants = {
     "mangrove": "mangrove_planks",
     "cherry": "cherry_planks",
     "bamboo": "bamboo_planks",
-    "pale_oak": "pale_oak_planks"
+    "pale_oak": "pale_oak_planks",
+    "poplar": "poplar_planks"
 }
 metal_variants = {"iron": "iron_block", "gold": "gold_block"}
 other_variants = {"stone": "stone"}
@@ -81,6 +82,7 @@ for x in all_variants:
     toWrite = toWrite.replace("{name}", x.replace("_", " ").title())
     toWrite += ","
     fileOut.write(toWrite + "\n")
+fileOut.write('  "platter.platter_tooltip": "Feeds nearby players and creatures",')
 fileOut.write('  "platter.non_wood_tooltip": "Only feeds players"\n')
 fileOut.write("}\n")
 fileOut.close()

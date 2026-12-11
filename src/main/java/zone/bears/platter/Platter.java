@@ -15,7 +15,7 @@ public class Platter {
     public static final String version = "1.0.1";
 
     public Platter(IEventBus modEventBus, ModContainer modContainer) {
-        modContainer.registerConfig(ModConfig.Type.COMMON, Config.COMMON_CONFIG);
+        modContainer.registerConfig(ModConfig.Type.LOCAL, Config.COMMON_CONFIG);
         Registration.init(modEventBus);
     }
 }

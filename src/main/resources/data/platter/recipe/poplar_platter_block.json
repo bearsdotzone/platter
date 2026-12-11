@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "group": "platter",
+  "pattern": [
+    "xxx",
+    "###"
+  ],
+  "key": {
+    "x": "minecraft:iron_bars",
+    "#": "minecraft:poplar_planks"
+  },
+  "result": {
+    "id": "platter:poplar_platter_block"
+  },
+  "show_notification": false
+}
