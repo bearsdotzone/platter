@@ -1,9 +1,11 @@
+import net.darkhax.curseforgegradle.TaskPublishCurseForge
+
 plugins {
     id 'java-library'
     id 'maven-publish'
     id 'net.neoforged.moddev' version '2.0.150'
     id 'idea'
-    id("io.github.themrmilchmann.curseforge-publish") version "0.8.0"
+    id("net.darkhax.curseforgegradle") version "1.3.33"
     id "com.modrinth.minotaur" version "2.+"
 }
 
@@ -189,19 +191,21 @@ publishing {
     }
 }
 
-curseforge {
-    apiToken.set(providers.gradleProperty("curseforgeAPIToken"))
-    publications {
-        named("neoForge") {
-            projectId.set("381581")
+tasks.register("publishCurseForge", TaskPublishCurseForge) {
 
-            artifacts.named("main") {
-                from(tasks.named("jar"))
-                displayName = mod_name + "-" + minecraft_version + "-" + mod_version
-//                releaseType = ReleaseType.BETA
-            }
-        }
-    }
+    // Your auth token for CurseForge. This is like a password, and you should
+    // never share your token with a third party. Store this token in an
+    // environment variable or build secret.
+    apiToken = findProperty('CURSEFORGE_TOKEN')
+
+    // The ID of the CurseForge project you want to upload to.
+    def projectId = '381581'
+
+    // Defines the output of the jar task as the file to upload. This returns
+    // an UploadArtifact that can be used to configure things like versions and
+    // the changelog.
+    def mainFile = upload(projectId, jar)
+    mainFile.releaseType = 'release'
 }
 
 modrinth {
