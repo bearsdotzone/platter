@@ -206,6 +206,7 @@ tasks.register("publishCurseForge", TaskPublishCurseForge) {
     // the changelog.
     def mainFile = upload(projectId, jar)
     mainFile.releaseType = 'release'
+    mainFile.changelog = 'Updated to 26.4'
 }
 
 modrinth {
