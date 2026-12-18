@@ -34,13 +34,14 @@ public class PlatterRenderer<T extends PlatterTile> implements BlockEntityRender
         return new PlatterBlockEntityRenderState();
     }
 
+
     @Override
-    public void extractRenderState(@NonNull T blockEntity,
+    public void extractRenderState(@NonNull PlatterTile blockEntity,
                                    @NonNull PlatterBlockEntityRenderState state,
                                    float partialTicks,
                                    @NonNull Vec3 cameraPosition,
                                    ModelFeatureRenderer.@Nullable CrumblingOverlay breakProgress) {
-        BlockEntityRenderer.super.extractRenderState(blockEntity, state, partialTicks, cameraPosition, breakProgress);
+        BlockEntityRenderer.super.extractRenderState((T) blockEntity, state, partialTicks, cameraPosition, breakProgress);
         List<ItemStack> items = blockEntity.itemStackHandler.copyToList();
         int seed = HashCommon.long2int(blockEntity.getBlockPos().asLong());
         state.seed = seed;
@@ -60,15 +61,15 @@ public class PlatterRenderer<T extends PlatterTile> implements BlockEntityRender
     }
 
     @Override
-    public void submit(PlatterBlockEntityRenderState platterBlockEntityRenderState,
+    public void submit(PlatterBlockEntityRenderState state,
                        @NonNull PoseStack poseStack,
                        @NonNull SubmitNodeCollector submitNodeCollector,
                        @NonNull CameraRenderState cameraRenderState) {
 
-        Random r = new Random(platterBlockEntityRenderState.seed);
+        Random r = new Random(state.seed);
 
-        for (int i = 0; i < platterBlockEntityRenderState.items.length; i++) {
-            ItemStackRenderState itemStackRenderState = platterBlockEntityRenderState.items[i];
+        for (int i = 0; i < state.items.length; i++) {
+            ItemStackRenderState itemStackRenderState = ((PlatterBlockEntityRenderState) state).items[i];
             if (itemStackRenderState != null) {
                 poseStack.pushPose();
                 poseStack.translate(0.5, i * 0.063f + 1.5 / 16.0, 0.5);
@@ -84,7 +85,7 @@ public class PlatterRenderer<T extends PlatterTile> implements BlockEntityRender
 
                 itemStackRenderState.submit(poseStack,
                         submitNodeCollector,
-                        platterBlockEntityRenderState.lightCoords,
+                        state.lightCoords,
                         OverlayTexture.NO_OVERLAY,
                         0);
                 poseStack.popPose();

@@ -10,19 +10,16 @@ import net.minecraft.world.item.component.ItemLore;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.material.MapColor;
-import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.capabilities.Capabilities;
 import net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent;
-import net.neoforged.neoforge.client.event.EntityRenderersEvent;
 import net.neoforged.neoforge.event.BuildCreativeModeTabContentsEvent;
 import net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent;
 import net.neoforged.neoforge.network.registration.PayloadRegistrar;
 import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredRegister;
-import zone.bears.platter.client.PlatterRenderer;
 import zone.bears.platter.network.PlatterClientPayloadHandler;
 import zone.bears.platter.network.PlatterRenderPacket;
 import zone.bears.platter.tile.PersonalPlatterTile;
@@ -128,15 +125,5 @@ public class Registration {
         registrar.playToClient(PlatterRenderPacket.TYPE,
                 PlatterRenderPacket.STREAM_CODEC,
                 PlatterClientPayloadHandler::handleData);
-    }
-}
-
-@EventBusSubscriber(modid = "platter", value = Dist.CLIENT)
-class RegisterClient {
-    @SubscribeEvent
-    public static void registerEntityRenderers(EntityRenderersEvent.RegisterRenderers event) {
-        for (DeferredHolder<BlockEntityType<?>, ? extends BlockEntityType<?>> i : zone.bears.platter.Registration.TILES.getEntries()) {
-            event.registerBlockEntityRenderer(i.get(), (j) -> new PlatterRenderer(j));
-        }
     }
 }
